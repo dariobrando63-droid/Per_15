@@ -24,7 +24,8 @@
                 <thead>
                     <tr>
                         <th>No</th>
-                        <th>Judul</th>
+                        <th>Gambar</th>
+                        <th>Judul & Tags</th>
                         <th>Kategori</th>
                         <th>Penulis</th>
                         <th>Aksi</th>
@@ -34,9 +35,26 @@
                     @foreach($articles as $article)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $article->title }}</td>
-                        <td>{{ $article->category->name }}</td>
-                        <td>{{ $article->user->name }}</td>
+                        <td>
+                            @if($article->image)
+                                <img src="{{ asset('storage/' . $article->image) }}" width="100" class="img-thumbnail">
+                            @else
+                                <span class="badge badge-secondary">No Image</span>
+                            @endif
+                        </td>
+                        <td>
+                            <strong>{{ $article->title }}</strong>
+                            <br>
+                            @foreach($article->tags as $tag)
+                                <span class="badge badge-info">{{ $tag->name }}</span>
+                            @endforeach
+                        </td>
+                        <td><span class="badge badge-primary">{{ $article->category->name }}</span></td>
+                        <td>
+                            <span data-toggle="tooltip" title="{{ $article->user->profile->bio ?? 'No bio' }}">
+                                {{ $article->user->name }}
+                            </span>
+                        </td>
                         <td>
                             <a href="{{ route('articles.edit', $article->id) }}" class="btn btn-warning btn-sm">
                                 <i class="fas fa-edit"></i>
@@ -57,3 +75,11 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip()
+    })
+</script>
+@endpush

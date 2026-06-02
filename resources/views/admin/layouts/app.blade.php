@@ -68,6 +68,13 @@
                     <span>Kategori</span>
                 </a>
             </li>
+            <!-- Nav Item: Tag -->
+            <li class="nav-item {{ request()->is('admin/tags*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('tags.index') }}">
+                    <i class="fas fa-fw fa-hashtag"></i>
+                    <span>Tag</span>
+                </a>
+            </li>
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
             <!-- Sidebar Toggler -->
@@ -95,11 +102,15 @@
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">
                                     {{ Auth::user()->name }}
                                 </span>
-                                <img class="img-profile rounded-circle" src="{{ asset('sbadmin2/img/undraw_profile.svg') }}">
+                                @if(Auth::user()->profile && Auth::user()->profile->avatar)
+                                    <img class="img-profile rounded-circle" src="{{ asset('storage/' . Auth::user()->profile->avatar) }}">
+                                @else
+                                    <img class="img-profile rounded-circle" src="{{ asset('sbadmin2/img/undraw_profile.svg') }}">
+                                @endif
                             </a>
                             <!-- Dropdown: User -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item" href="{{ route('profile.edit') }}">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Profil
                                 </a>

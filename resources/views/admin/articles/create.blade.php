@@ -25,12 +25,25 @@
                 @error('category_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="form-group">
+                <label>Pilih Tag</label>
+                <div class="row">
+                    @foreach($tags as $tag)
+                    <div class="col-md-3">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" name="tags[]" value="{{ $tag->id }}" class="custom-control-input" id="tag-{{ $tag->id }}">
+                            <label class="custom-control-label" for="tag-{{ $tag->id }}">{{ $tag->name }}</label>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+            <div class="form-group">
                 <label>Konten</label>
                 <textarea name="content" class="form-control @error('content') is-invalid @enderror" rows="10">{{ old('content') }}</textarea>
                 @error('content')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="form-group">
-                <label>Gambar Unggulan</label>
+                <label>Gambar Sampul</label>
                 <input type="file" name="image" class="form-control-file @error('image') is-invalid @enderror">
                 @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
