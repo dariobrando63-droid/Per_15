@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Category;
-use App\Models\Post;
+use App\Models\Article;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -27,8 +27,8 @@ class DatabaseSeeder extends Seeder
             'slug' => 'teknologi',
         ]);
 
-        // 3. Create Post using Relationship
-        $user->posts()->create([
+        // 3. Create Article using Relationship
+        $user->articles()->create([
             'category_id' => $category->id,
             'title' => 'Laravel 12 Dirilis!',
             'slug' => Str::slug('Laravel 12 Dirilis!'),

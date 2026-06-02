@@ -29,10 +29,23 @@
             <!-- Divider -->
             <hr class="sidebar-divider my-0">
             <!-- Nav Item: Dashboard -->
-            <li class="nav-item active">
-                <a class="nav-link" href="{{ url('/admin/dashboard') }}">
+            <li class="nav-item {{ request()->is('admin/dashboard') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span>
+                </a>
+            </li>
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Kelola Pengguna
+            </div>
+            <!-- Nav Item: Pengguna -->
+            <li class="nav-item {{ request()->is('admin/users*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('users.index') }}">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Pengguna</span>
                 </a>
             </li>
             <!-- Divider -->
@@ -42,22 +55,15 @@
                 Kelola Konten
             </div>
             <!-- Nav Item: Berita -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBerita" aria-expanded="true" aria-controls="collapseBerita">
+            <li class="nav-item {{ request()->is('admin/articles*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('articles.index') }}">
                     <i class="fas fa-fw fa-newspaper"></i>
                     <span>Berita</span>
                 </a>
-                <div id="collapseBerita" class="collapse" aria-labelledby="headingBerita" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Menu Berita:</h6>
-                        <a class="collapse-item" href="#">Semua Berita</a>
-                        <a class="collapse-item" href="#">Tambah Berita</a>
-                    </div>
-                </div>
             </li>
             <!-- Nav Item: Kategori -->
-            <li class="nav-item">
-                <a class="nav-link" href="#">
+            <li class="nav-item {{ request()->is('admin/categories*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('categories.index') }}">
                     <i class="fas fa-fw fa-tags"></i>
                     <span>Kategori</span>
                 </a>

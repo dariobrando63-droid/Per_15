@@ -48,10 +48,18 @@ class User extends Authenticatable
     }
 
     /**
-     * Get the posts for the user.
+     * Relasi ke Profile (One-to-One)
      */
-    public function posts()
+    public function profile()
     {
-        return $this->hasMany(Post::class);
+        return $this->hasOne(Profile::class);
+    }
+
+    /**
+     * Relasi ke Article (One-to-Many)
+     */
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
     }
 }
